@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0505'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23c3121f' stroke-width='7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Background layer: sits behind everything, holds preset gradients or a user-uploaded image -->
+  <div id="bg-layer" class="bg-layer" data-preset="red-cyber"></div>
+  <div class="bg-scrim"></div>
+
+  <div class="dashboard" id="dashboard">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header card">
+      <div class="logo">K
+      </div>
+      <div class="header-title-group">
+        <h1 class="dash-title" id="dashTitle" spellcheck="false">Tirth Dashboard</h1>
+        <button class="icon-btn ghost" id="editTitleBtn" title="Edit dashboard title" aria-label="Edit title">
+          <span class="icon" id="editTitleIcon"></span>
+        </button>
+      </div>
+
+      <div class="header-clock-group">
+        <div class="clock-time" id="clockTime">--:--:-- --</div>
+        <div class="clock-meta">
+          <span id="clockDay">-</span>
+          <span class="dot-sep">&middot;</span>
+          <span id="clockDate">-</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== MAIN GRID ===================== -->
+    <main class="main-grid" id="mainGrid">
+
+      <!-- CALENDAR WIDGET -->
+      <section class="widget card" data-widget="calendar">
+        <div class="widget-drag-handle" title="Drag to reposition"><span class="icon" data-icon="grip"></span></div>
+        <div class="widget-head">
+          <h2>Calendar</h2>
+          <div class="cal-nav">
+            <button class="icon-btn small" id="calPrev" aria-label="Previous month"><span class="icon"
+                data-icon="chevronLeft"></span></button>
+            <span class="cal-month-label" id="calMonthLabel">Month Year</span>
+            <button class="icon-btn small" id="calNext" aria-label="Next month"><span class="icon"
+                data-icon="chevronRight"></span></button>
+          </div>
+        </div>
+        <div class="widget-body">
+          <div class="cal-weekdays" id="calWeekdays"></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <button class="btn ghost small today-btn" id="calTodayBtn">Jump to Today</button>
+        </div>
+      </section>
+
+      <!-- QUICK SHORTCUTS WIDGET -->
+      <section class="widget card" data-widget="shortcuts">
+        <div class="widget-drag-handle" title="Drag to reposition"><span class="icon" data-icon="grip"></span></div>
+        <div class="widget-head">
+          <h2>Quick Access</h2>
+          <button class="icon-btn small" id="addShortcutBtn" aria-label="Add shortcut"><span class="icon"
+              data-icon="plus"></span></button>
+        </div>
+        <div class="widget-body">
+          <div class="shortcut-grid" id="shortcutGrid"></div>
+        </div>
+      </section>
+
+      <!-- TODO WIDGET -->
+      <section class="widget card" data-widget="todo">
+        <div class="widget-drag-handle" title="Drag to reposition"><span class="icon" data-icon="grip"></span></div>
+        <div class="widget-head">
+          <h2>Tasks</h2>
+          <button class="btn primary small" id="addTaskBtn">
+            <span class="icon" data-icon="plus"></span> New Task
+          </button>
+        </div>
+
+        <div class="widget-body todo-body">
+          <div class="todo-progress-row">
+            <div class="todo-progress-track">
+              <div class="todo-progress-fill" id="todoProgressFill"></div>
+            </div>
+            <div class="todo-progress-label" id="todoProgressLabel">0 / 0 &middot; 0%</div>
+          </div>
+
+          <div class="todo-toolbar">
+            <div class="search-box">
+              <span class="icon" data-icon="search"></span>
+              <input type="text" id="todoSearch" placeholder="Search tasks…" autocomplete="off" />
+            </div>
+            <div class="filter-chips" id="filterChips">
+              <button class="chip active" data-filter-type="status" data-filter-value="all">All</button>
+              <button class="chip" data-filter-type="status" data-filter-value="active">Active</button>
+              <button class="chip" data-filter-type="status" data-filter-value="completed">Completed</button>
+            </div>
+            <button class="icon-btn small" id="moreFiltersBtn" title="More filters"><span class="icon"
+                data-icon="filter"></span></button>
+          </div>
+
+          <div class="filter-panel hidden" id="filterPanel">
+            <div class="filter-group">
+              <label>Priority</label>
+              <div class="filter-chips" id="priorityChips">
+                <button class="chip" data-filter-type="priority" data-filter-value="all">All</button>
+                <button class="chip prio-high" data-filter-type="priority" data-filter-value="high">High</button>
+                <button class="chip prio-medium" data-filter-type="priority" data-filter-value="medium">Medium</button>
+                <button class="chip prio-low" data-filter-type="priority" data-filter-value="low">Low</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <label>Flag</label>
+              <div class="filter-chips" id="flagChips"></div>
+            </div>
+          </div>
+
+          <ul class="task-list" id="taskList"></ul>
+          <div class="empty-state hidden" id="taskEmptyState">
+            <span class="icon big" data-icon="check"></span>
+            <p>No tasks match. Time to breathe — or add a new one.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOKMARKS WIDGET -->
+      <section class="widget card" data-widget="bookmarks">
+        <div class="widget-drag-handle" title="Drag to reposition"><span class="icon" data-icon="grip"></span></div>
+        <div class="widget-head">
+          <h2>Bookmarks</h2>
+          <button class="icon-btn small" id="addCategoryBtn" aria-label="Add category"><span class="icon"
+              data-icon="plus"></span></button>
+        </div>
+        <div class="widget-body">
+          <div class="bookmark-categories" id="bookmarkCategories"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===================== FOOTER CONTROLS ===================== -->
+    <footer class="footer card">
+      <div class="footer-left">
+        <button class="btn ghost small" id="layoutEditToggle">
+          <span class="icon" data-icon="layout"></span>
+          <span>Layout Edit</span>
+          <span class="toggle-pill" id="layoutTogglePill"><span class="toggle-dot"></span></span>
+        </button>
+        <button class="btn ghost small" id="resetLayoutBtn">
+          <span class="icon" data-icon="reset"></span>
+          <span>Reset Layout</span>
+        </button>
+      </div>
+
+      <div class="footer-center" id="footerStatus">
+        <span class="status-dot"></span>
+        <span id="footerStatusText">All changes saved locally</span>
+      </div>
+
+      <div class="footer-right">
+        <button class="btn ghost small" id="exportBtn" title="Export all data as JSON">
+          <span class="icon" data-icon="download"></span>
+          <span>Export</span>
+        </button>
+        <button class="btn ghost small" id="importBtn" title="Import data from JSON">
+          <span class="icon" data-icon="upload"></span>
+          <span>Import</span>
+        </button>
+        <input type="file" id="importFile" accept="application/json" hidden />
+        <button class="btn accent small" id="backgroundBtn">
+          <span class="icon" data-icon="palette"></span>
+          <span>Background</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ===================== MODAL ROOT ===================== -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal card" id="modalRoot" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/todo.js"></script>
+  <script src="js/shortcuts.js"></script>
+  <script src="js/bookmarks.js"></script>
+  <script src="js/colorengine.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
